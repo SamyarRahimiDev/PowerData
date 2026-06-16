@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>پاور دیتا</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card header">
+    <div class="small">سامانه مدیریت هوشمند</div>
+    <h1>پاور دیتا</h1>
+    <div class="name">سامیار رحیمی</div>
+  </div>
+
+  <div class="card">
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="toggleInput()">
+        اتصال به کنتور
+      </button>
+    </div>
+
+    <div id="inputArea" class="input-area">
+
+      <input
+      type="text"
+      id="meterInput"
+      placeholder="کد کنتور را وارد کنید">
+
+      <button
+      class="btn btn-blue"
+      onclick="confirmConnect()">
+      تأیید
+      </button>
+
+      <button
+      class="btn btn-gray"
+      onclick="resetConnection()">
+      بازنشانی
+      </button>
+
+    </div>
+
+    <div id="message" class="msg"></div>
+
+  </div>
+
+  <div class="card">
+
+    <div class="stats">
+
+      <div class="stat">
+        <h3>انرژی</h3>
+        <div class="value" id="energyValue">100</div>
+      </div>
+
+      <div class="stat">
+        <h3>دیتا</h3>
+        <div class="value" id="dataValue">100</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="card" id="networkCard">
+
+    <div class="status-line">
+      وضعیت شبکه:
+      <span id="networkStatus" class="status-active">
+        فعال
+      </span>
+    </div>
+
+    <div class="btn-row">
+
+      <button
+      class="btn btn-danger"
+      onclick="startConsumption()">
+      شروع مصرف
+      </button>
+
+      <button
+      class="btn btn-gray"
+      onclick="resetConsumption()">
+      بازنشانی
+      </button>
+
+    </div>
+
+    <div id="warningText" class="warning"></div>
+
+  </div>
+
+  <div class="card">
+
+    <div class="chart-head">
+
+      <button
+      class="btn btn-blue"
+      onclick="setChart('daily')">
+      روزانه
+      </button>
+
+      <button
+      class="btn btn-blue"
+      onclick="setChart('weekly')">
+      هفتگی
+      </button>
+
+      <button
+      class="btn btn-blue"
+      onclick="setChart('monthly')">
+      ماهانه
+      </button>
+
+    </div>
+
+    <canvas id="energyChart"></canvas>
+
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
